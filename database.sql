@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 06, 2026 at 07:32 AM
+-- Generation Time: Dec 08, 2026 at 12:16 PM
 -- Server version: 10.11.16-MariaDB
 -- PHP Version: 8.5.12
 
@@ -36,6 +36,13 @@ CREATE TABLE `notifikasi` (
   `dibaca` tinyint(1) DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Dumping data for table `notifikasi`
+--
+
+INSERT INTO `notifikasi` (`id_notifikasi`, `id_penerima`, `pesan`, `jenis`, `waktu_kirim`, `dibaca`) VALUES
+(1, 5, 'salwa menyelesaikan tugas \"Laporan struktur sel\"', 'tugas_selesai', '2026-12-08 17:59:18', 1);
+
 -- --------------------------------------------------------
 
 --
@@ -52,16 +59,17 @@ CREATE TABLE `pengguna` (
   `kelas` varchar(20) DEFAULT NULL,
   `nip` varchar(20) DEFAULT NULL,
   `percobaan_gagal` int(11) NOT NULL DEFAULT 0,
-  `terkunci_sampai` datetime DEFAULT NULL
+  `terkunci_sampai` datetime DEFAULT NULL,
+  `mapel_ajar` varchar(50) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `pengguna`
 --
 
-INSERT INTO `pengguna` (`id_pengguna`, `nama`, `email`, `kata_sandi`, `role`, `nis`, `kelas`, `nip`, `percobaan_gagal`, `terkunci_sampai`) VALUES
-(1, 'Budi siswa', 'siswa@gmail.com', '$2y$12$QatE5smQfomSIy087QZFS.usqoTk.V6Rzu8QIxihihjWzjOUveqoS', 'siswa', '12345', 'XII-A', NULL, 0, NULL),
-(5, 'Bu salwa', 'Guru@gmail.com', '$2y$12$Y6C9e2DMmccZBHwpln99d./m2Co7iW.OC2MjqDThkWQlwIQavXoeS', 'guru', NULL, NULL, NULL, 0, NULL);
+INSERT INTO `pengguna` (`id_pengguna`, `nama`, `email`, `kata_sandi`, `role`, `nis`, `kelas`, `nip`, `percobaan_gagal`, `terkunci_sampai`, `mapel_ajar`) VALUES
+(1, 'Budi siswa', 'siswa@gmail.com', '$2y$12$QatE5smQfomSIy087QZFS.usqoTk.V6Rzu8QIxihihjWzjOUveqoS', 'siswa', '12345', 'XII-A', NULL, 0, NULL, NULL),
+(5, 'Bu salwa', 'Guru@gmail.com', '$2y$12$Y6C9e2DMmccZBHwpln99d./m2Co7iW.OC2MjqDThkWQlwIQavXoeS', 'guru', NULL, NULL, NULL, 0, NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -74,17 +82,19 @@ CREATE TABLE `status_tugas` (
   `id_tugas` int(11) NOT NULL,
   `id_siswa` int(11) NOT NULL,
   `status` enum('belum','sedang','selesai') NOT NULL DEFAULT 'belum',
-  `tanggal_selesai` datetime DEFAULT NULL
+  `tanggal_selesai` datetime DEFAULT NULL,
+  `jawaban` text DEFAULT NULL,
+  `terlambat` tinyint(1) NOT NULL DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `status_tugas`
 --
 
-INSERT INTO `status_tugas` (`id_status`, `id_tugas`, `id_siswa`, `status`, `tanggal_selesai`) VALUES
-(1, 1, 1, 'belum', NULL),
-(2, 2, 1, 'belum', NULL),
-(3, 3, 1, 'belum', NULL);
+INSERT INTO `status_tugas` (`id_status`, `id_tugas`, `id_siswa`, `status`, `tanggal_selesai`, `jawaban`, `terlambat`) VALUES
+(1, 1, 1, 'sedang', NULL, NULL, 0),
+(2, 2, 1, 'selesai', '2026-12-08 12:13:15', 'link', 0),
+(3, 3, 1, 'belum', NULL, NULL, 0);
 
 -- --------------------------------------------------------
 
@@ -97,17 +107,18 @@ CREATE TABLE `tugas` (
   `judul` varchar(100) NOT NULL,
   `deskripsi` text DEFAULT NULL,
   `deadline` datetime DEFAULT NULL,
-  `id_guru` int(11) DEFAULT NULL
+  `id_guru` int(11) DEFAULT NULL,
+  `mapel` varchar(50) DEFAULT 'Umum'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `tugas`
 --
 
-INSERT INTO `tugas` (`id_tugas`, `judul`, `deskripsi`, `deadline`, `id_guru`) VALUES
-(1, 'Latihan persamaan kuadrat', 'Kerjakan soal nomor 1 sampai 20', '2026-12-07 01:17:08', 5),
-(2, 'Laporan struktur sel', 'Buat laporan praktikum tentang sel', '2026-12-09 13:17:08', 5),
-(3, 'Esai teks editorial', 'Tulis esai singkat', '2026-12-13 13:17:08', 5);
+INSERT INTO `tugas` (`id_tugas`, `judul`, `deskripsi`, `deadline`, `id_guru`, `mapel`) VALUES
+(1, 'Latihan persamaan kuadrat', 'Kerjakan soal nomor 1 sampai 20', '2026-12-07 01:17:08', 5, 'Umum'),
+(2, 'Laporan struktur sel', 'Buat laporan praktikum tentang sel', '2026-12-09 13:17:08', 5, 'Umum'),
+(3, 'Esai teks editorial', 'Tulis esai singkat', '2026-12-13 13:17:08', 5, 'Umum');
 
 --
 -- Indexes for dumped tables
@@ -150,13 +161,13 @@ ALTER TABLE `tugas`
 -- AUTO_INCREMENT for table `notifikasi`
 --
 ALTER TABLE `notifikasi`
-  MODIFY `id_notifikasi` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id_notifikasi` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `pengguna`
 --
 ALTER TABLE `pengguna`
-  MODIFY `id_pengguna` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id_pengguna` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT for table `status_tugas`
@@ -197,3 +208,4 @@ COMMIT;
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
 /*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+
