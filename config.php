@@ -1,12 +1,26 @@
 <?php
 session_start();
 
-$db   = 'manajemen_tugas_siswa';
-$conn = new mysqli('localhost', 'root', '', $db);
-if ($conn->connect_error) {
-    die('Koneksi gagal: ' . $conn->connect_error);
+if (($_SERVER['HTTP_HOST'] ?? '') === 'localhost' || ($_SERVER['HTTP_HOST'] ?? '') === '127.0.0.1') {
+    // Database lokal (XAMPP)
+    $host     = 'localhost';
+    $user     = 'root';
+    $password = '';
+    $db       = 'manajemen_tugas_siswa';
+} else {
+    // Database InfinityFree (online)
+    $host     = 'sql212.infinityfree.com';
+    $user     = 'if0_43644502';
+    $password = 'BEyRwiyoBL8rv';
+    $db       = 'if0_43644502_SMWTS';
 }
-$conn->set_charset('utf8mb4');
+
+try {
+    $conn = new mysqli($host, $user, $password, $db);
+    $conn->set_charset('utf8mb4');
+} catch (Throwable $ex) {
+    die('Koneksi gagal: ' . $ex->getMessage());
+}
 
 define('MAX_GAGAL', 5);
 define('MENIT_KUNCI', 15);
